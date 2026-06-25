@@ -4,3 +4,4 @@ export { runProgressBar } from "./progress-bar.js";
 export { runChecklist } from "./checklist.js";
 export type { ChecklistItem, ChecklistOptions } from "./checklist.js";
 export { renderBanner, pulseTitle } from "./banner.js";
+export { withAgentWaitAnimation } from "./agent-wait.js";
