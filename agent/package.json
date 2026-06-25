@@ -1,6 +1,6 @@
 {
   "name": "@nylon/agent",
-  "version": "0.4.4",
+  "version": "0.5.0",
   "private": true,
   "description": "Node + TypeScript backend for the Nylon CLI.",
   "type": "module",
