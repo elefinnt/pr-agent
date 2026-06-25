@@ -16,7 +16,7 @@ cli/vcpkg_installed/
 .idea/
 *.swp
 *.swo
-
+/showcase/
 # OS
 .DS_Store
 Thumbs.db
