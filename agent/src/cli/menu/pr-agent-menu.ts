@@ -1,6 +1,7 @@
 import { stdout } from "node:process";
 
 import { looksLikeUrl } from "../argv.js";
+import { runHandoffCommand } from "../commands/handoff.js";
 import { runReviewCommand } from "../commands/review.js";
 import type { LiveRegion } from "../live-region.js";
 import type { Prompter } from "../prompts.js";
@@ -16,6 +17,7 @@ import { promptPostRun, type SubMenuOutcome } from "./post-run.js";
  * rather than scrolling new content into view.
  */
 type ActionId = "review" | "back";
+type DestinationId = "github" | "cursor";
 
 export async function runPrAgentMenu(
   prompter: Prompter,
@@ -56,8 +58,29 @@ async function runReviewFromMenu(prompter: Prompter): Promise<SubMenuOutcome | n
     );
   }
 
+  const destination = await prompter.choice<DestinationId>(
+    "What should happen with this PR?",
+    [
+      {
+        id: "github",
+        label: "Post an AI review to GitHub",
+        hint: "runs the full review pipeline",
+      },
+      {
+        id: "cursor",
+        label: "Run a Cursor agent on it locally",
+        hint: "headless self-review that applies fixes to your working tree",
+      },
+    ],
+    { defaultId: "github" },
+  );
+
   stdout.write("\n");
-  await runReviewCommand({ url, dry: false, verbose: false });
+  if (destination === "cursor") {
+    await runHandoffCommand({ url, verbose: false });
+  } else {
+    await runReviewCommand({ url, dry: false, verbose: false });
+  }
 
   const next = await promptPostRun(prompter, {
     againLabel: "Review another pull request",
